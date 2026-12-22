@@ -28,12 +28,12 @@ def p2i(x, clip=1e100):
     Checks for infinity values and converts nan values
     to to valid integer numbers.
     """
+    if isinstance(x, int):
+        return x
     if np.isnan(x) or np.isinf(x) or np.isneginf(x):
         x = np.nan_to_num(x)
-    if not isinstance(x, int):
-        np.clip(x, -clip, clip)
-        return int(x)
-    return x
+    x = np.clip(x, -clip, clip)
+    return int(x)
 
 
 def pdiv(x, y, eps=1e-8):
@@ -99,19 +99,19 @@ MOD = Function(2, "MOD", lambda x, y: x % y)
 NEG = Function(1, "NEG", lambda x: -x)
 
 # Bitwise
-AND = Function(2, "AND", lambda x, y: int(x) & int(y))
-OR = Function(2, "OR", lambda x, y: int(x) | int(y))
-NOT = Function(1, "NOT", lambda x: ~int(x))
-NOTA = Function(2, "NOTa", lambda x, y: ~int(x))
-NOTB = Function(2, "NOTb", lambda x, y: ~int(y))
-NAND = Function(2, "NAND", lambda x, y: ~(int(x) & int(y)))
-NOR = Function(2, "NOR", lambda x, y: ~(int(x) | int(y)))
-XOR = Function(2, "XOR", lambda x, y: int(x) ^ int(y))
-XNOR = Function(2, "XNOR", lambda x, y: ~(int(x) ^ int(y)))
-BUFA = Function(2, "BUFa", lambda x, y: int(x))
-BUFB = Function(2, "BUFb", lambda x, y: int(x))
-SHFTL = Function(1, "SHFTL", lambda x: int(x) << 1)
-SHFTR = Function(1, "SHFTR", lambda x: int(x) >> 1)
+AND = Function(2, "AND", lambda x, y: p2i(x) & p2i(y))
+OR = Function(2, "OR", lambda x, y: p2i(x) | p2i(y))
+NOT = Function(1, "NOT", lambda x: ~p2i(x))
+NOTA = Function(2, "NOTa", lambda x, y: ~p2i(x))
+NOTB = Function(2, "NOTb", lambda x, y: ~p2i(y))
+NAND = Function(2, "NAND", lambda x, y: ~(p2i(x) & p2i(y)))
+NOR = Function(2, "NOR", lambda x, y: ~(p2i(x) | p2i(y)))
+XOR = Function(2, "XOR", lambda x, y: p2i(x) ^ p2i(y))
+XNOR = Function(2, "XNOR", lambda x, y: ~(p2i(x) ^ p2i(y)))
+BUFA = Function(2, "BUFa", lambda x, y: p2i(x))
+BUFB = Function(2, "BUFb", lambda x, y: p2i(x))
+SHFTL = Function(1, "SHFTL", lambda x: p2i(x) << 1)
+SHFTR = Function(1, "SHFTR", lambda x: p2i(x) >> 1)
 
 # Logical
 lAND = Function(2, "AND", lambda x, y: b2f(f2b(x) and f2b(y)))
